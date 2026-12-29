@@ -1,0 +1,198 @@
+{
+  "AGENTS.md": {
+    "sha256": "6e2f4240e60c258bae4424f511eb1e7f918f18929b2957fe06eab371e7b570e3",
+    "edits": [
+      [426, 0, "\r\n## 本项目的运行方式\r\n\r\n- 全程只在本机后台运行。禁止激活或切换用户窗口、模拟系统键鼠、读写剪贴板、调用系统文件选择框或操作用户正在用的浏览器和 Blender。若某步只能前台完成，保存进度并在聊天里说明所需授权或条件。以下各阶段和技能均遵守这条要求。\r\n- 复用当前服务。需要启动时，用隐藏的低优先级进程运行 `node server.mjs`。直接调用本机接口和 `scripts/agent-session.mjs`，预览及确认通过聊天完成。恢复时先检查原数据目录和当前请求。\r\n- PNG 四视图、Tripo 云端建模和 FBX 网格检查全程走文件和接口。后续用户要求制作 VRM 时才运行独立的 Blender 后台进程，低优先级，单任务，最多两个工作线程。表情检查按需输出静帧，跳过实时预览窗口。等待服务结果时降低查询频率。\r\n- 首次建模和重新制作使用 Studio 工作台。提交前先核对账号、部件和原任务，优先使用适用的免费重试。较早的试用截图只作参考。付费生成、导出、贴图、绑定等操作先核实用量和授权，金额不明时保存进度并报告。\r\n- 看板上的 Studio 请求直接进入本机队列。收到“继续”时，在本目录运行 `node scripts/agent-session.mjs status http://127.0.0.1:8766`，核对角色和请求 ID，用同一地址和 ID 执行 `begin`。若 `input.freeOnly` 为真，按 tripo-agent-workflow 中的“仅免费重试”执行。仅允许原任务的零积分免费重试一次，任何不确定情况均停止并报告。\r\n"],
+      [1063, 78, "4. 如果提示应用未启动，在后台恢复原服务并检查请求，随后重试原命令。\r\n"],
+      [1998, 94, "- 已在用户授权范围内的操作可连续执行。超出预算或需要更换付费方案时，先告知费用并取得授权。\r\n"]
+    ]
+  },
+  "public/app/api.mjs": {
+    "sha256": "a2e47df771c5a9e0573072c0a7d55378fcaaa1a8f51c8548b9b056178d22bde9",
+    "edits": [
+      [3580, 0, " studioViews:id=>`/api/characters/${enc(id)}/early/studio`,\r\n importStudio:(id,body)=>call('POST',real.studioViews(id),{body}),\r\n"],
+      [4165, 0, "api.studioViews=real.studioViews;\r\n"]
+    ]
+  },
+  "public/app/app.css": {
+    "sha256": "3bd59229fb44870929bbe892431e4ecde65e2696d5c2836da57d54e47079c452",
+    "edits": [
+      [25456, 0, ".k-retry{display:flex;align-items:center;gap:10px;padding:7px 0}\r\n.k-retry+.k-retry{border-top:1px solid var(--line)}\r\n.k-retry-pic{display:grid;place-items:center;flex:none;width:36px;height:40px;border-radius:var(--r1);overflow:hidden;color:var(--muted)}\r\n.k-retry-pic img{width:100%;height:40px;object-fit:contain;background:#fff}\r\n.k-retry-info{flex:1;min-width:0;display:grid;gap:3px}\r\n.k-retry-info b,.k-retry-info a{display:flex;align-items:center;gap:8px}\r\n.k-retry-info a{gap:3px;color:var(--sel);font-weight:400;font-size:var(--t1)}\r\n.k-retry-info span,.k-retry-help{font-size:var(--t1);color:var(--muted);line-height:1.5}\r\n.k-retry-help{margin:3px 0 0}\r\n.k-retry .btn:disabled{opacity:.55;cursor:default;pointer-events:none}\r\n"]
+    ]
+  },
+  "public/app/main.mjs": {
+    "sha256": "68f439feb7b0685f91a7b9af39073ec5af85366d147475c3b1a86af5c48e3b1c",
+    "edits": [
+      [9340, 4, ",requestedInput){\r\n"],
+      [9470, 12, " try{\r\n  input=requestedInput||"],
+      [9511, 6, "||{};\r\n  "],
+      [9562, 0, "\r\n  if(input.freeOnly)input=draft.request.input;\r\n "],
+      [9723, 4, "submit"],
+      [9774, 0, "||m.sending"],
+      [9785, 3, "const studio=m.input?.provider==='studio';\r\n if(!studio&&"],
+      [9899, 0, " m.sending=true;\r\n"],
+      [10021, 0, "m.sending=false;"],
+      [10115, 2, ",studio,part:m.input.part,freeOnly:m.input.freeOnly};\r\n if(studio&&A.modal===m)A.modal=null;\r\n "],
+      [14543, 4, "submit"],
+      [14574, 0, " reqQueue:()=>{submitRequest();return false;},\r\n"],
+      [18786, 0, " const requested=charOf(new URLSearchParams(location.search).get('character'));\r\n if(requested)Object.assign(A,{screen:'char',open:requested.id,pick:requested.id,view:requested.step});\r\n"],
+      [19093, 13, "openRequest"],
+      [19277, 0, " const refreshVisible=()=>{if(!document.hidden)refresh();};\r\n"],
+      [19297, 0, "Visible"],
+      [19306, 0, " document.addEventListener('visibilitychange',refreshVisible);\r\n"]
+    ]
+  },
+  "public/app/screens.mjs": {
+    "sha256": "d19c2a25f40bf15ec1cf826336b98b7b73977064038c4105a94824c63a8f04cd",
+    "edits": [
+      [4085, 0, " if(j?.studio)return `<span class=\"k-st make\">${I('chat',12)}${EARLY.studioText('Studio 已排队','Studio queued')}</span>`;\r\n"],
+      [11909, 0, "  const title=j.freeOnly?EARLY.studioPart(j.part)+EARLY.studioText('免费重试',' · Free retry'):t('work.'+j.kind);\r\n"],
+      [12006, 16, "itle"],
+      [12063, 0, "}${j.studio?EARLY.retryPanel(j):''"],
+      [12878, 0, "j.studio?`<p class=\"note\">${I('chat',16)}${EARLY.studioText('已排队。在 Codex 对话里发送「继续」领取请求。','Queued. Send “Continue” in Codex to pick up the request.')}</p>\r\n  <button class=\"btn sm wide\" data-c=\"reqCancel\">${I('x',15)}${EARLY.studioText('取消排队','Cancel request')}</button>`:"],
+      [13859, 0, " if(m.input?.provider==='studio'){\r\n  const z=EARLY.studioText,free=m.input.freeOnly;\r\n  const part=m.input.part?EARLY.studioPart(m.input.part)+' · ':'';\r\n  const title=part+(free?z('仅免费重试','Free retry only'):esc(t('ask.'+m.req)));\r\n  const help=free?z('只在 Studio 原任务明确显示免费重试且费用为 0 积分时执行一次。资格不明、需要试用额度或付费时会停止。','Retry once only if the original Studio task offers a free retry at 0 credits. Stop if unclear, paid or trial-only.'):\r\n   z('由助手在 Studio 中核对任务和费用。需要积分时会先征求你的确认。','The assistant checks tasks and costs in Studio and asks before spending credits.');\r\n  const task=free&&!m.input.studioUrl?z('将先从 Studio 资产中核对原任务。','First match the original task in Studio assets.'):'';\r\n  return dlg(title,`<p class=\"k-lead\">${task}${help}</p><p>${z('排队后，在 Codex 对话里发送「继续」。','After queuing, send “Continue” in Codex.')}</p>`,\r\n   `<button class=\"btn\" data-c=\"closeModal\">${esc(t('common.cancel'))}</button><button class=\"ask\" data-c=\"reqQueue\">${I(free?'refresh':'chat',16)}${z('加入后台队列','Queue request')}</button>`);\r\n }\r\n"],
+      [21004, 0, "  case 'studio':\r\n"],
+      [21039, 13, "\r\n"]
+    ]
+  },
+  "public/app/steps/early.mjs": {
+    "sha256": "7fd28aa2a21d17cda60e356aec882325a050e2cb4b86b3a339eeb55beeb45b84",
+    "edits": [
+      [597, 0, ",getLang"],
+      [667, 0, ",dlg"],
+      [772, 0, ",busyOther"],
+      [2746, 0, " if(running(c)&&c.job?.part)W.regen=c.job.part;\r\n"],
+      [14830, 0, "label:studioText('请求 Studio 制作网格','Request Studio meshes'),"],
+      [14910, 0, "}\r\n\r\nexport const studioText=(zh,en)=>getLang()==='zh-CN'?zh:en;\r\nexport const studioPart=part=>part==='head'?studioText('头部','Head'):studioText('身体','Body');\r\nconst studioURL='https://studio.tripo3d.ai/zh/workspace/generate';\r\nfunction retryStatus(part,model,j){\r\n if(j?.freeOnly&&j.part===part){\r\n  if(j.stage==='copied')return studioText('已排队，待核实','Queued for verification');\r\n  if(j.stage==='failed')return studioText('重试中止','Retry stopped');\r\n  return studioText('正在处理','In progress');\r\n }\r\n if(!model){\r\n  const count=IMAGE_KEYS.filter(key=>key.startsWith(part+'-')&&E.data.images[key]).length;\r\n  return count+'/4 · '+studioText('等待首次生成','Awaiting first mesh');\r\n }\r\n const {remaining,retryOf,credits}=model.studio||{};\r\n const last=retryOf&&credits===0?studioText('已免费重试 · ','Retried · '):'';\r\n if(remaining==='unlimited')return last+studioText('上次核实不限次','Last check · unlimited');\r\n if(Number.isSafeInteger(remaining)&&remaining>=0)return last+studioText(`上次核实余 ${remaining} 次`,`Last check · ${remaining} left`);\r\n if(retryOf&&credits===0)return studioText('已重试 · 0 积分','Retried · 0 credits');\r\n return studioText('免费资格待核实','Eligibility unverified');\r\n}\r\nexport function retryPanel(j=job()){\r\n const c=openChar(),d=E.data;\r\n if(!d||E.id!==c?.id)return '';\r\n const blocked=ro()||c.step!=='candidates'||busyOther(c)||(j&&j.stage!=='failed');\r\n const rows=['head','body'].map(part=>{\r\n  const model=d.candidates?.[part],url=model?.studio?.url,pic=d.images[part+'-front']?.url;\r\n  const label=studioPart(part),action=studioText('免费重试','Free retry');\r\n  const source=url?`<a href=\"${esc(url)}\" target=\"_blank\" rel=\"noopener noreferrer\">${studioText('原任务','Task')}${I('link',12)}</a>`:'';\r\n  const image=pic?`<img src=\"${esc(pic)}\" alt=\"\">`:I('cube',20);\r\n  return `<div class=\"k-retry\">\r\n   <div class=\"k-retry-pic\">${image}</div>\r\n   <div class=\"k-retry-info\"><b>${label}${source}</b><span>${esc(retryStatus(part,model,j))}</span></div>\r\n   <button class=\"btn sm\" data-c=\"eFreeRetry:${part}\" aria-label=\"${label} · ${action}\" ${blocked||!model?'disabled':''}>${I('refresh',14)}${action}</button>\r\n  </div>`;\r\n }).join('');\r\n const help=studioText('仅在原任务确认 0 积分时重试。试用次数另计。','Only retry at 0 credits on the original task. Trials are separate.');\r\n return sec(studioText('Tripo 免费重试','Tripo free retries'),rows+`<p class=\"k-retry-help\">${help}</p>`);\r\n}\r\n\r\nfunction studioTools(){\r\n if(ro()||job()||!E.data||!IMAGE_KEYS.every(k=>E.data.images[k]))return '';\r\n if(openChar().step==='images'&&notes().length)return '';\r\n return `<div class=\"row2\"><a class=\"btn sm\" href=\"${studioURL}\" target=\"_blank\" rel=\"noopener noreferrer\">${I('link',15)}${studioText('打开 Studio','Open Studio')}</a>\r\n  <button class=\"btn sm\" data-c=\"eStudio\">${I('upload',15)}${studioText('导入 / 导出','Import / Export')}</button></div>`;\r\n}\r\nfunction studioDialog(m){\r\n const field=part=>`<label class=\"fld\"><span>${studioPart(part)}</span><input type=\"file\" name=\"${part}\" accept=\".fbx,.zip\" ${m.replace?'':'required'}></label>\r\n  <label class=\"fld\"><input class=\"ta\" type=\"url\" name=\"${part}Url\" aria-label=\"${studioPart(part)} Studio URL\" placeholder=\"${studioText('Studio 原任务链接（选填）','Studio task URL (optional)')}\"></label>`;\r\n const help=m.replace?studioText('只选择要替换的部件。','Select the parts to replace.'):studioText('头部和身体各选一个文件。','Choose one file for each part.');\r\n return dlg('Tripo Studio',`<p>${studioText('智能网格 P2.0 · 多视图 · 四边面 · 20,000 面','Smart Mesh P2.0 · Multi-view · Quads · 20,000 faces')}</p>\r\n  <a class=\"btn wide\" href=\"${api.studioViews(m.id)}\" download>${I('download',16)}${studioText('下载头部和身体四视图（ZIP）','Download both sets of views (ZIP)')}</a>\r\n  <p>${studioText('从 Studio 导出无骨骼的 FBX，支持单模型 ZIP。','Export an unrigged FBX or a ZIP containing one FBX from Studio.')} ${help}</p>\r\n  <form id=\"studioParts\">${field('head')}${field('body')}</form>`,\r\n  `<button class=\"btn\" data-c=\"closeModal\">${esc(t('common.cancel'))}</button>\r\n   <button class=\"ask\" data-c=\"eImportStudio\">${I('cube',16)}${m.replace?studioText('替换所选部件','Replace selected parts'):studioText('导入并检查网格','Import and inspect meshes')}</button>`);\r\n}\r\nasync function openStudioDialog(){\r\n const id=E.id;\r\n await flush();\r\n if(!id||id!==openChar()?.id||ro()||job()||!E.data)return;\r\n A.modal={kind:'studio',id,updatedAt:E.stamp,replace:openChar().step==='candidates'};\r\n hooks.render(true);\r\n}\r\nasync function importStudio(button){\r\n const m=A.modal,form=document.getElementById('studioParts');\r\n if(m?.kind!=='studio'||ro()||job()||!form?.reportValidity())return;\r\n const data=new FormData(form);\r\n if(!data.get('head')?.name&&!data.get('body')?.name){\r\n  toast('alert',studioText('请选择要替换的部件','Select a part to replace'),'',true);\r\n  return;\r\n }\r\n data.set('updatedAt',m.updatedAt);\r\n button.disabled=true;\r\n try{\r\n  await api.importStudio(m.id,data);\r\n  if(A.modal===m)A.modal=null;\r\n  await hooks.refresh();\r\n  hooks.render(true);\r\n  toast('check',studioText('已导入 Studio 网格','Studio meshes imported'));\r\n }catch(e){\r\n  const reason=e.code==='bad_request'?studioText('请检查 Studio 详情页链接和无骨骼 FBX，头部和身体应为不同文件。','Check the Studio task links and use distinct, valid FBX files without a rig.'):e.message;\r\n  toast('alert',t('toast.error'),reason,true);\r\n }finally{button.disabled=false;}\r\n"],
+      [16828, 4, " const result="],
+      [16847, 8, "?"],
+      [16888, 11, ":"],
+      [16916, 0, " if(view==='images'||view==='candidates'){\r\n  result.body=retryPanel()+result.body;\r\n  result.foot+=studioTools();\r\n }\r\n return result;\r\n"],
+      [16999, 0, "m.kind==='studio'?studioDialog(m):"],
+      [17035, 0, " eFreeRetry:part=>{\r\n  const candidate=E.data?.candidates?.[part];\r\n  if(!candidate||ro()||openChar()?.step!=='candidates')return false;\r\n  W.regen=part;\r\n  hooks.request('regenerate',{provider:'studio',freeOnly:true,part,candidateId:candidate.id});\r\n  return false;\r\n },\r\n eStudio:()=>{openStudioDialog();return false;},\r\n eImportStudio:(_,button)=>{importStudio(button);return false;},\r\n"],
+      [22506, 0, " requestInput.models=()=>({provider:'studio'});\r\n"],
+      [22731, 5, ",provider:'studio'});\r\n"]
+    ]
+  },
+  "public/app/steps/late.mjs": {
+    "sha256": "c39471f178ecbe57e645acc06252e1d61fa1b19c4ca7c273951f06585b15b76b",
+    "edits": [
+      [2716, 0, "// A VRMA named \"<label> [walk:<character id>]\" replaces only that character's walk.\r\nconst walks=new Map();\r\nfunction setMotions(list){\r\n walks.clear();\r\n motions=list.filter(m=>{\r\n  const match=/^(.+) \\[walk:(c_[a-z0-9]+)\\]$/.exec(m.name);\r\n  if(!match)return true;\r\n  walks.set(match[2],{...m,name:match[1]});\r\n  return false;\r\n });\r\n}\r\nfunction builtins(c){\r\n const walk=walks.get(c.id);\r\n return walk?MOTS.map(m=>m[0]==='walk'?['walk',walk.name,walk.name,m[3]]:m):MOTS;\r\n}\r\n"],
+      [8030, 4, "builtins(c)"],
+      [8808, 4, "builtins(c)"],
+      [15185, 8, "setMotions("],
+      [15215, 0, ")"],
+      [17490, 13, "\r\n  setMotions(list);\r\n  const query=new URLSearchParams(globalThis.location?.search);\r\n  const id=query.get('character'),motion=query.get('motion');\r\n  if(/^c_[a-z0-9]+$/.test(id)&&motions.some(m=>m.id===motion))w({id}).motion=motion;\r\n  if(openChar())ctx.render();\r\n "],
+      [20909, 0, "  const walk=s.motion==='walk'?walks.get(c.id):null;\r\n"],
+      [20938, 0, "walk?.id||"],
+      [21239, 0, "walk||"]
+    ]
+  },
+  "public/app/three/stage.mjs": {
+    "sha256": "40a55e9c16998ad3ccd04deb1b379ecb347283f73356921d2b694897419be873",
+    "edits": [
+      [21426, 0, "  if(document.hidden)return;\r\n"]
+    ]
+  },
+  "scripts/early.mjs": {
+    "sha256": "12541cf54f7efb62f291d8ca096f988472b340470741aae6fc476c9d2c6fea62",
+    "edits": [
+      [2354, 0, ",...(d.studio?{studio:d.studio}:{})"]
+    ]
+  },
+  "scripts/requests/kinds/models.mjs": {
+    "sha256": "862ffc8f3eb7d8a891a2ffc2f64f1a9f9392f34cb5dbdf8a2047649053bf608f",
+    "edits": [
+      [217, 0, ",pick"],
+      [402, 0, "\r\nexport const studioInput=body=>body?.provider==='studio'?{provider:'studio'}:{};\r\nexport function studioLines(input,lang){\r\n if(input.provider!=='studio')return [];\r\n return [pick({'zh-CN':'通过 Tripo Studio 工作台制作。优先使用原任务的免费重试，提交前核对费用。收费操作需先确认。',en:'Use the Tripo Studio workspace. Prefer a free retry on the original task. Check the cost and ask before spending credits.'},lang)];\r\n}\r\n"],
+      [590, 0, " input:(_,body)=>studioInput(body),\r\n lines:studioLines,\r\n"],
+      [936, 8, "input.provider が studio なら "],
+      [957, 40, "の画面を使い、それ以外は MCP を使います。8枚の画像から頭と体を1つずつテクスチャ無しで作り"],
+      [1025, 34, "登録し"],
+      [1068, 12, "Use the Tripo Studio website when input.provider is studio, otherwise use MCP. Make one untextured"],
+      [1089, 4, ""],
+      [1108, 65, "eight views"],
+      [1187, 48, "both with scripts/tripo-receive.mjs.'},\r\n"]
+    ]
+  },
+  "scripts/requests/kinds/regenerate.mjs": {
+    "sha256": "ff260058ebc6c39d839e5abf7729143d354c4c514439b063f03c42cbcff1ba31",
+    "edits": [
+      [228, 0, "import {studioInput,studioLines} from './models.mjs';\r\nimport {selectedCandidates} from '../../../public/production.mjs';\r\nimport {StoreError} from '../../store/project-folder.mjs';\r\nimport {progressOf} from '../../store/progress.mjs';\r\nimport {studioPage} from '../../studio-retry.mjs';\r\n"],
+      [427, 0, "\r\nconst freeMake={\r\n 'zh-CN':'仅在 Studio 原任务明确显示免费重试且费用为 0 积分时重试一次。无法确认就停止。禁止消耗试用、普通生成、付费操作和 MCP。',\r\n en:'Only retry once on the original Studio web task after confirming Free Retry and 0 credits. Stop if uncertain. No trial, new generation, paid action or MCP.'\r\n};\r\nconst other=part=>part==='head'?'body':'head';\r\nfunction requestInput(project,body){\r\n if(body?.freeOnly!==true)return {part:body?.part==='body'?'body':'head',...studioInput(body)};\r\n const {part,candidateId}=body;\r\n if(!['head','body'].includes(part))throw new StoreError('bad_request','请选择头部或身体。');\r\n const selected=selectedCandidates(project);\r\n const current=selected[part],otherId=selected[other(part)]?.id;\r\n if(progressOf(project).step!=='candidates'||!current||!otherId)throw new StoreError('not_ready','首次生成头部和身体后才能重试。');\r\n if(current.id!==candidateId||body.otherId&&body.otherId!==otherId)throw new StoreError('conflict','当前网格已变更，请重新选择部件。');\r\n const studioUrl=studioPage(current.studio?.url);\r\n return {provider:'studio',freeOnly:true,part,candidateId,otherId,...(studioUrl?{studioUrl}:{})};\r\n}\r\n\r\nfunction check(p,input){\r\n if(!input.freeOnly)return p.production?.candidates?.[input.part]?.length?null:'作り直したモデルが登録されていません。';\r\n const selected=selectedCandidates(p),result=selected[input.part];\r\n if(!result||result.id===input.candidateId||selected[other(input.part)]?.id!==input.otherId)return '请只替换申请免费重试的部件。';\r\n if(result.studio?.retryOf!==input.candidateId||result.studio.credits!==0)return '缺少对应原任务的 0 积分重试记录。';\r\n return null;\r\n}\r\n"],
+      [635, 0, " freeSteps:{\r\n  'zh-CN':['查找原任务并核验免费重试资格','确认 0 积分后重试一次','检查网格并替换所选部件'],\r\n  en:['Verify free retry eligibility on the original task','Confirm zero credits and retry once','Check and replace the selected mesh']},\r\n"],
+      [900, 20, "input.provider が studio なら"],
+      [934, 32, "の画面で無料の再試行を確認し、それ以外は MCP を使います。input.part だけをテクスチャ無しで作り"],
+      [996, 87, "置き換えます。',en:'For provider studio, check the original task for a free retry on the"],
+      [1097, 106, "website. Otherwise use MCP. Replace only input.part with an untextured FBX using scripts/tripo-receive.mjs.'},\r\n freeMake"],
+      [1213, 58, "requestInput"],
+      [1280, 1, ""],
+      [1293, 2, "{\r\n  const instructions=input.freeOnly?[pick(freeMake,lang)]:studioLines(input,lang);\r\n  return "],
+      [1340, 1, ",...instructions];\r\n }"],
+      [1350, 87, "\r\n"]
+    ]
+  },
+  "scripts/requests/store.mjs": {
+    "sha256": "61a42398b8acd520bb7353eb72e6587a2c25fe5c1f15989e513041cd33887487",
+    "edits": [
+      [272, 57, "queued for pickup (Studio), or awaiting a pasted request\r\n"],
+      [2080, 4, ",\r\n ...(r.input?.provider==='studio'?{studio:true,part:r.input.part,freeOnly:r.input.freeOnly===true}:{})};\r\n"],
+      [6866, 0, "("],
+      [6891, 4, "||c.stage==='copied'&&(c.input?.provider==='studio'||input?.provider==='studio'||input?.freeOnly===true))){\r\n"],
+      [7453, 0, "   if(r.input?.freeOnly&&kind.freeSteps)r.steps=pick(kind.freeSteps,lang).slice();\r\n"],
+      [7774, 0, " }\r\n\r\n async captureBase(r){\r\n  const folder=characterFolder(r.characterId,this.root);\r\n  if(r.input?.freeOnly)this.kinds[r.kind].input((await readProject(folder)).project,r.input);\r\n  await keepBase(folder);\r\n"],
+      [8346, 53, "this.captureBase(r);\r\n"],
+      [8781, 49, "this.captureBase(r"]
+    ]
+  },
+  "scripts/tripo-receive.mjs": {
+    "sha256": "7da95b23c2a1c3315dca542ee3ee9146f0387bdb0743b5a7f43e8802a4b0ee92",
+    "edits": [
+      [1683, 0, "import {loadProject,REQUEST_BASE_FILE,saveLocked,withLock} from './store/project-folder.mjs';\r\n"],
+      [1735, 0, "import {RequestStore,RUNNING} from './requests/store.mjs';\r\nimport {studioRecord} from './studio-retry.mjs';\r\n"],
+      [9347, 0, "// A retry belongs to one live request and the exact pair of meshes the user reviewed.\r\nasync function verifyRetry(folder,items,p){\r\n const root=path.dirname(path.dirname(folder));\r\n const current=path.basename(path.dirname(folder))==='characters'?await new RequestStore(root).current():null;\r\n const request=current?.characterId===path.basename(folder)?current:null;\r\n if(!request?.input?.freeOnly&&!items.some(item=>item.studio?.retryOf!=null||item.studio?.requestId!=null))return;\r\n const {input,stage,id}=request||{};\r\n const [item]=items;\r\n if(!input?.freeOnly||!RUNNING.includes(stage)||item.studio?.requestId!==id)throw Error('免费重试请求已取消、未开始或不匹配。');\r\n if(items.length!==1||item.role!==input.part||item.studio.retryOf!==input.candidateId||item.studio.credits!==0)throw Error('免费重试必须匹配原部件且消耗 0 积分。');\r\n const selected=p.production?.selected;\r\n if(selected?.[input.part]!==input.candidateId||selected[input.part==='head'?'body':'head']!==input.otherId)throw Error('原网格已变更，请核对后再登记。');\r\n if(!await fs.stat(path.join(folder,REQUEST_BASE_FILE)).catch(()=>null))throw Error('免费重试请求已停止。');\r\n}\r\n\r\n"],
+      [9597, 30, " const register="],
+      [9640, 6, ",destination)=>{\r\n"],
+      [9664, 0, "  await verifyRetry(destination,items,p);\r\n"],
+      [9821, 0, "\r\n    const studio=studioRecord(item.studio);\r\n    "],
+      [9972, 0, "\r\n    if(studio)c.studio=studio;\r\n    "],
+      [10015, 3, "\r\n   }\r\n"],
+      [10329, 6, " };\r\n if(items.some(item=>item.studio?.retryOf!=null)){\r\n  // Cancellation restores the original pair under this same lock.\r\n  const target=resolveCharacter(folder);\r\n  await withLock(target,async()=>{\r\n   const {project,files,stamp}=await loadProject(target);\r\n   await register(project,files,target);\r\n   await saveLocked(target,project,files,{expected:stamp});\r\n  });\r\n }else await updateCharacter(folder,register);\r\n"]
+    ]
+  },
+  "server-early.mjs": {
+    "sha256": "796a3681ea62b7b429e61c4ad4c83e0eca8d0aad16a9a31e42d14267235ffbed",
+    "edits": [
+      [1294, 0, "import {studioPage} from './scripts/studio-retry.mjs';\r\n"],
+      [1596, 0, "import {studioExchange} from './server-studio.mjs';\r\n"],
+      [2596, 4, ",\r\n  ...(d.studio?{studio:{url:studioPage(d.studio.url),remaining:d.studio.remaining,checkedAt:d.studio.checkedAt,retryOf:d.studio.retryOf,credits:d.studio.credits}}:{})};\r\n"],
+      [3839, 0, "|studio"],
+      [4103, 0, "   if(what==='studio'&&!key){\r\n    if(method==='POST')await guard();\r\n    await studioExchange(req,res,{root,folder,id});\r\n    return true;\r\n   }\r\n"]
+    ]
+  },
+  "server-requests.mjs": {
+    "sha256": "626109e3db99aa4bdfe7470abb319f42d5824390f65e026dde9c1f86ec089ade",
+    "edits": [
+      [5815, 0, "r.input?.freeOnly?kind.freeMake:"]
+    ]
+  },
+  "skills/charakit-project/SKILL.md": {
+    "sha256": "129458d83ee9e42c051986ca3446ec2411d2b1418191379678ff30dae2e882df",
+    "edits": [
+      [1536, 61, "- 若退出码 2 提示应用未启动，在后台恢复原服务并核对当前请求，随后重试原命令。\r\n"]
+    ]
+  },
+  "skills/tripo-agent-workflow/SKILL.md": {
+    "sha256": "f2ce62a8c7dea2e4bbe3fe438c4d8bba051b45079f323d91f2781636bcfcae96",
+    "edits": [
+      [254, 4, ""],
+      [269, 13, "`input.provider` が `studio` のときは下の「Studio 工作台」を使います。それ以外は"],
+      [300, 21, "を使います"],
+      [536, 97, ""],
+      [671, 33, "ります。"],
+      [734, 4, "。\r\n"],
+      [1170, 0, "\r\n## Studio 工作台\r\n\r\n当 `input.provider` 为 `studio` 时，用以下步骤完成 `models` 或 `regenerate`，并按上表报告进度。生成和重试都在 Studio 页面操作。\r\n\r\n只在独立、隐藏的浏览器会话里操作网页，或通过已授权的官方接口查询。检查会话登录状态、能否直接指定文件和后台下载。禁止激活用户的 Chrome、调用系统文件框、使用系统键鼠或读写剪贴板。缺少权限时保存进度并在聊天里说明。恢复时以原任务和实际已填的槽位为准。\r\n\r\n### 仅免费重试\r\n\r\n当 `input.freeOnly === true` 时，只执行以下三步。所有次数都取自原任务，禁止根据试用、订阅、积分余额或上次记录推算。\r\n\r\n1. 报告 1/3。核对 `input.part`、`input.candidateId`、`input.otherId` 与当前选择相符。按 `input.studioUrl` 或账号资产中的任务记录，确认原任务和输入图一一匹配。若为恢复请求，先检查已登记的 `studio.retryOf` 和本请求的提交记录。已登记直接核对后完成，已提交只查询和接收结果，状态不明停止。\r\n2. 报告 2/3。检查原任务明确提供“免费重试”，且本次结算明确为 0 积分。用 `status` 再确认相同请求仍在执行。在角色 work/tripo 目录按请求 ID 保存提交意图，点击一次并记录结果页。遇到登录、无法确认原任务、资格、费用或提交结果时，以具体原因执行 `fail` 并告诉用户。禁止使用试用、普通生成、付费导出或 MCP 作为替代。\r\n3. 报告 3/3。只接收所选部件的无骨骼 FBX。按下方的登记命令传入单个项目，示例 `[{\"role\":\"body\",\"file\":\"实际路径\",\"orientation\":[0,0,0],\"studio\":{\"requestId\":\"当前请求 ID\",\"retryOf\":\"input.candidateId 的值\",\"credits\":0}}]`。用页面实际值补充下述可选字段。核对回传部件和另一部件 ID 后再执行 `complete`。\r\n\r\n### 首次制作与通常的重新制作\r\n\r\n首次及后续登记时，可在每项的 `studio` 对象中填写 `url`（对应模型的 Studio 详情页）及 `remaining`（本次操作后明确显示的免费重试剩余整数或 `\"unlimited\"`）。未知字段省略。下载签名、访问凭据、工作台首页均不能作为详情页。\r\n\r\n1. 在独立隐藏会话中打开 [Tripo Studio](https://studio.tripo3d.ai/zh/workspace/generate)。先查该角色先前的 Studio 任务，已生成的部件直接复用。重新制作时只处理 `input.part`，在该部件的原任务中先查免费重试及剩余次数。试用额度和免费重试分别核实。价格不明、需要积分、付费导出或订阅时，先向用户说明具体条件并取得授权。不要自动切换至 MCP 付费生成。\r\n2. 新建时，按 `info.images` 的 key 把 head 和 body 分成两组，逐一核对前 front、左侧 left、右侧 right、后 back 四个槽。选智能网格 P2.0、多视图、四边面、20,000 面、数量 1、无纹理。检查每组预览及最终价格再提交。若需要登录或没有多视图权限，说明缺少的条件。状态不明时从资产页核实原任务，避免重复提交。\r\n3. 在角色的 `work/tripo/` 下按部件及请求 ID 记录可重新打开的 Studio 结果页和对应输入图哈希，便于继续或重试。只保存普通页面地址，去掉查询参数和片段。将选定结果导出为 Blender 预设、无骨骼 FBX。ZIP 中取出对应的 FBX。Studio 页面地址中的编号仅用于找回页面，只有在账号资产中核实的模型 ID 才可写入 `modelId`。\r\n4. 通过下文的 `node scripts/tripo-receive.mjs - CHAR` 从标准输入登记本地文件。每项使用 `{\"role\":\"head\",\"file\":\"实际文件路径\",\"orientation\":[0,0,0]}` 或对应的 body。首次一起登记两个部件，重试只传指定部件。核对正面朝向和登记结果后执行 `complete`。有活动请求时走登记脚本，界面上的手动导入供空闲项目使用。\r\n"],
+      [5069, 0, "\r\nStudio 导入的候选如果缺少可核实的 `modelId`，先用上文的 FBX 上传和 `tripo_import_model` 流程导入该候选，使用指定的 transform_matrix 与含部件及候选 ID 的幂等键。以导入任务实际返回的模型 ID 继续分割。涉及新增费用先核对授权。\r\n"]
+    ]
+  }
+}
